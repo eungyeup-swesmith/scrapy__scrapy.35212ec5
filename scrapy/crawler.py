@@ -242,7 +242,9 @@ class Crawler:
                 "Crawler.get_item_pipeline() can only be called after the "
                 "crawl engine has been created."
             )
-        return self._get_component(cls, self.engine.scraper.itemproc.middlewares)
+        return self._get_component(
+            cls, self.engine.scraper.itemproc.middlewares[:-1]
+        )
 
     def get_spider_middleware(self, cls: type[_T]) -> _T | None:
         """Return the run-time instance of a :ref:`spider middleware
