@@ -123,6 +123,8 @@ class RFPDupeFilter(BaseDupeFilter):
     def request_seen(self, request: Request) -> bool:
         fp = self.request_fingerprint(request)
         if fp in self.fingerprints:
+            if self.file:
+                self.file.write(fp + "\n")
             return True
         self.fingerprints.add(fp)
         if self.file:
