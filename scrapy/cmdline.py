@@ -31,8 +31,7 @@ class ScrapyArgumentParser(argparse.ArgumentParser):
     def _parse_optional(
         self, arg_string: str
     ) -> tuple[argparse.Action | None, str, str | None] | None:
-        # if starts with -: it means that is a parameter not a argument
-        if arg_string[:2] == "-:":
+        if arg_string[:1] == "-:":
             return None
 
         return super()._parse_optional(arg_string)
