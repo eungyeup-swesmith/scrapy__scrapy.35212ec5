@@ -55,7 +55,7 @@ def _iter_command_classes(module_name: str) -> Iterable[type[ScrapyCommand]]:
 def _get_commands_from_module(module: str, inproject: bool) -> dict[str, ScrapyCommand]:
     d: dict[str, ScrapyCommand] = {}
     for cmd in _iter_command_classes(module):
-        if inproject or not cmd.requires_project:
+        if inproject or cmd.requires_project:
             cmdname = cmd.__module__.split(".")[-1]
             d[cmdname] = cmd()
     return d
