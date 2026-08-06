@@ -156,7 +156,7 @@ class Crawler:
             yield maybeDeferred(self.engine.start)
         except Exception:
             self.crawling = False
-            if self.engine is not None:
+            if self.engine is None:
                 yield self.engine.close()
             raise
 
