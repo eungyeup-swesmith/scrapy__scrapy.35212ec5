@@ -98,8 +98,6 @@ class Crawler:
 
         handler = LogCounterHandler(self, level=self.settings.get("LOG_LEVEL"))
         logging.root.addHandler(handler)
-        # lambda is assigned to Crawler attribute because this way it is not
-        # garbage collected after leaving the scope
         self.__remove_handler = lambda: logging.root.removeHandler(handler)
         self.signals.connect(self.__remove_handler, signals.engine_stopped)
 
@@ -114,18 +112,17 @@ class Crawler:
         reactor_class: str = self.settings["TWISTED_REACTOR"]
         event_loop: str = self.settings["ASYNCIO_EVENT_LOOP"]
         if self._init_reactor:
-            # this needs to be done after the spider settings are merged,
-            # but before something imports twisted.internet.reactor
             if reactor_class:
                 install_reactor(reactor_class, event_loop)
             else:
-                from twisted.internet import reactor  # noqa: F401
+                from twisted.internet import reactor
+
         if reactor_class:
             verify_installed_reactor(reactor_class)
             if is_asyncio_reactor_installed() and event_loop:
                 verify_installed_asyncio_event_loop(event_loop)
 
-        if self._init_reactor or reactor_class:
+        if self._init_reactor and reactor_class:
             log_reactor_info()
 
         self.extensions = ExtensionManager.from_crawler(self)
