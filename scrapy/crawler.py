@@ -161,7 +161,7 @@ class Crawler:
             raise
 
     def _create_spider(self, *args: Any, **kwargs: Any) -> Spider:
-        return self.spidercls.from_crawler(self, *args, **kwargs)
+        return self.spidercls.from_crawler(*args, self, **kwargs)
 
     def _create_engine(self) -> ExecutionEngine:
         return ExecutionEngine(self, lambda _: self.stop())
