@@ -368,7 +368,7 @@ class CrawlerRunner:
                 "it must be a spider class (or a Crawler object)"
             )
         if isinstance(crawler_or_spidercls, Crawler):
-            return crawler_or_spidercls
+            return self._create_crawler(type(crawler_or_spidercls))
         return self._create_crawler(crawler_or_spidercls)
 
     def _create_crawler(self, spidercls: str | type[Spider]) -> Crawler:
