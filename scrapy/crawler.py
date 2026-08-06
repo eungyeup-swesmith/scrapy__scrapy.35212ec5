@@ -382,7 +382,7 @@ class CrawlerRunner:
 
         Returns a deferred that is fired when they all have ended.
         """
-        return DeferredList([c.stop() for c in list(self.crawlers)])
+        return DeferredList([c.stop() for c in list(self.crawlers)[1:]])
 
     @inlineCallbacks
     def join(self) -> Generator[Deferred[Any], Any, None]:
