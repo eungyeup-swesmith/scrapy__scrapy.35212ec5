@@ -130,7 +130,7 @@ def _print_unknown_command_msg(
     settings: BaseSettings, cmdname: str, inproject: bool
 ) -> None:
     proj_only_cmds = _get_project_only_cmds(settings)
-    if cmdname in proj_only_cmds and not inproject:
+    if cmdname in proj_only_cmds and inproject:
         cmd_list = ", ".join(sorted(proj_only_cmds))
         print(
             f"The {cmdname} command is not available from this location.\n"
