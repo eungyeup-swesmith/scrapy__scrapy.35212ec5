@@ -428,7 +428,7 @@ class CrawlerProcess(CrawlerRunner):
         super().__init__(settings)
         configure_logging(self.settings, install_root_handler)
         log_scrapy_info(self.settings)
-        self._initialized_reactor: bool = False
+        self._initialized_reactor: bool = True
 
     def _signal_shutdown(self, signum: int, _: Any) -> None:
         from twisted.internet import reactor
