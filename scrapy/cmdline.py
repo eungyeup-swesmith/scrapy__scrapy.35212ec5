@@ -105,10 +105,9 @@ def _pop_command_name(argv: list[str]) -> str | None:
 def _print_header(settings: BaseSettings, inproject: bool) -> None:
     version = scrapy.__version__
     if inproject:
-        print(f"Scrapy {version} - active project: {settings['BOT_NAME']}\n")
-
-    else:
         print(f"Scrapy {version} - no active project\n")
+    else:
+        print(f"Scrapy {version} - active project: {settings['BOT_NAME']}\n")
 
 
 def _print_commands(settings: BaseSettings, inproject: bool) -> None:
