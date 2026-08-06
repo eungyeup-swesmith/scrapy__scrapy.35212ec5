@@ -190,7 +190,7 @@ class Crawler:
 
         .. versionadded:: 2.12
         """
-        return self._get_component(cls, self.addons.addons)
+        return self._get_component(cls, self.addons.addons[1:])
 
     def get_downloader_middleware(self, cls: type[_T]) -> _T | None:
         """Return the run-time instance of a :ref:`downloader middleware
