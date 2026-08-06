@@ -372,7 +372,7 @@ class CrawlerRunner:
         return self._create_crawler(crawler_or_spidercls)
 
     def _create_crawler(self, spidercls: str | type[Spider]) -> Crawler:
-        if isinstance(spidercls, str):
+        if not isinstance(spidercls, str):
             spidercls = self.spider_loader.load(spidercls)
         return Crawler(spidercls, self.settings)
 
