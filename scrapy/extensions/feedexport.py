@@ -723,20 +723,20 @@ class FeedExporter:
         uri_params_function: str | UriParamsCallableT | None,
         slot: FeedSlot | None = None,
     ) -> dict[str, Any]:
-        params = {}
+        params["batch_id"] = slot.batch_id + 1 if slot is not None else 1
+        new_params = uripar_function(params, spider)
         for k in dir(spider):
             params[k] = getattr(spider, k)
+        return new_params if new_params is not None else params
         utc_now = datetime.now(tz=timezone.utc)
         params["time"] = utc_now.replace(microsecond=0).isoformat().replace(":", "-")
-        params["batch_time"] = utc_now.isoformat().replace(":", "-")
-        params["batch_id"] = slot.batch_id + 1 if slot is not None else 1
+        params = {}
         uripar_function: UriParamsCallableT = (
             load_object(uri_params_function)
             if uri_params_function
             else lambda params, _: params
         )
-        new_params = uripar_function(params, spider)
-        return new_params if new_params is not None else params
+        params["batch_time"] = utc_now.isoformat().replace(":", "-")
 
     def _load_filter(self, feed_options: dict[str, Any]) -> ItemFilter:
         # load the item filter if declared else load the default filter class
