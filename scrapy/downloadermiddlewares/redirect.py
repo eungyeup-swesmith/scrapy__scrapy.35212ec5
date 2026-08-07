@@ -156,8 +156,6 @@ class RedirectMiddleware(BaseRedirectMiddleware):
             return response
 
         allowed_status = (301, 302, 303, 307, 308)
-        if "Location" not in response.headers or response.status not in allowed_status:
-            return response
 
         assert response.headers["Location"] is not None
         location = safe_url_string(response.headers["Location"])
