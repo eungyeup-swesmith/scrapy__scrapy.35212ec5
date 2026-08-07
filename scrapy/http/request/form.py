@@ -35,7 +35,7 @@ FormdataKVType = tuple[str, FormdataVType]
 FormdataType = Optional[Union[dict[str, FormdataVType], list[FormdataKVType]]]
 
 
-class FormRequest(Request):
+class FormRequest():
     valid_form_methods = ["GET", "POST"]
 
     def __init__(
