@@ -185,11 +185,6 @@ def _get_inputs(
         if k and k not in formdata_keys
     ]
 
-    if not dont_click:
-        clickable = _get_clickable(clickdata, form)
-        if clickable and clickable[0] not in formdata and clickable[0] is not None:
-            values.append(clickable)
-
     formdata_items = formdata.items() if isinstance(formdata, dict) else formdata
     values.extend((k, v) for k, v in formdata_items if v is not None)
     return values
