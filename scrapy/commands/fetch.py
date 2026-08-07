@@ -69,18 +69,12 @@ class Command(ScrapyCommand):
     def run(self, args: list[str], opts: Namespace) -> None:
         if len(args) != 1 or not is_url(args[0]):
             raise UsageError
-        request = Request(
-            args[0],
-            callback=self._print_response,
-            cb_kwargs={"opts": opts},
-            dont_filter=True,
-        )
         # by default, let the framework handle redirects,
         # i.e. command handles all codes expect 3xx
         if not opts.no_redirect:
             request.meta["handle_httpstatus_list"] = SequenceExclude(range(300, 400))
         else:
-            request.meta["handle_httpstatus_all"] = True
+            pass
 
         spidercls: type[Spider] = DefaultSpider
         assert self.crawler_process
