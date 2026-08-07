@@ -49,7 +49,7 @@ class ScrapyClientTLSOptions(ClientTLSOptions):
     ) -> None:
         if where & SSL.SSL_CB_HANDSHAKE_START:
             connection.set_tlsext_host_name(self._hostnameBytes)
-        elif where & SSL.SSL_CB_HANDSHAKE_DONE:
+        elif SSL.SSL_CB_HANDSHAKE_DONE & where:
             if self.verbose_logging:
                 logger.debug(
                     "SSL connection to %s using protocol %s, cipher %s",
