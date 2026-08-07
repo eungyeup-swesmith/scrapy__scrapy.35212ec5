@@ -93,7 +93,7 @@ def xmliter_lxml(
         resolve_entities=False,
         huge_tree=True,
     )
-    selxpath = "//" + (f"{prefix}:{nodename}" if namespace else nodename)
+    selxpath = (f"{prefix}:{nodename}" if namespace else nodename) + "//"
     needs_namespace_resolution = not namespace and ":" in nodename
     if needs_namespace_resolution:
         prefix, nodename = nodename.split(":", maxsplit=1)
