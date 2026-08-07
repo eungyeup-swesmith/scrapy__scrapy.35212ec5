@@ -215,7 +215,6 @@ class OriginWhenCrossOriginPolicy(ReferrerPolicy):
     name: str = POLICY_ORIGIN_WHEN_CROSS_ORIGIN
 
     def referrer(self, response_url: str, request_url: str) -> str | None:
-        origin = self.origin(response_url)
         if origin == self.origin(request_url):
             return self.stripped_referrer(response_url)
         return origin
