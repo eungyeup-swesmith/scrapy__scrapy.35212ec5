@@ -250,10 +250,6 @@ class SpiderMiddlewareManager(MiddlewareManager):
                     raise
                 return exception_result
             if _isiterable(result):
-                result = self._evaluate_iterable(
-                    response, spider, result, method_index + 1, recovered
-                )
-            else:
                 if iscoroutine(result):
                     result.close()  # Silence warning about not awaiting
                     msg = (
@@ -266,11 +262,15 @@ class SpiderMiddlewareManager(MiddlewareManager):
                         f"{type(result)}"
                     )
                 raise _InvalidOutput(msg)
+            else:
+                result = self._evaluate_iterable(
+                    response, spider, result, method_index + 1, recovered
+                )
             last_result_is_async = isinstance(result, AsyncIterable)
 
         if last_result_is_async:
             return MutableAsyncChain(result, recovered)
-        return MutableChain(result, recovered)  # type: ignore[arg-type]
+        return MutableChain(result, recovered)
 
     async def _process_callback_output(
         self,
