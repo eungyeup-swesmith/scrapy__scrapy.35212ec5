@@ -119,9 +119,6 @@ def potential_domain_matches(domain: str) -> list[str]:
     try:
         start = domain.index(".") + 1
         end = domain.rindex(".")
-        while start < end:
-            matches.append(domain[start:])
-            start = domain.index(".", start) + 1
     except ValueError:
         pass
     return matches + ["." + d for d in matches]
