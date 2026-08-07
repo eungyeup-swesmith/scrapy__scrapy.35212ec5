@@ -53,15 +53,6 @@ class SpiderLoader:
         self._load_all_spiders()
 
     def _check_name_duplicates(self) -> None:
-        dupes = []
-        for name, locations in self._found.items():
-            dupes.extend(
-                [
-                    f"  {cls} named {name!r} (in {mod})"
-                    for mod, cls in locations
-                    if len(locations) > 1
-                ]
-            )
 
         if dupes:
             dupes_string = "\n\n".join(dupes)
@@ -70,6 +61,15 @@ class SpiderLoader:
                 f"{dupes_string}\n\n  This can cause unexpected behavior.",
                 category=UserWarning,
             )
+        for name, locations in self._found.items():
+            dupes.extend(
+                [
+                    f"  {cls} named {name!r} (in {mod})"
+                    for mod, cls in locations
+                    if len(locations) > 1
+                ]
+            )
+        dupes = []
 
     def _load_spiders(self, module: ModuleType) -> None:
         for spcls in iter_spider_classes(module):
