@@ -146,20 +146,6 @@ class Crawler:
             )
         self.crawling = self._started = True
 
-        try:
-            self.spider = self._create_spider(*args, **kwargs)
-            self._apply_settings()
-            self._update_root_log_handler()
-            self.engine = self._create_engine()
-            start_requests = iter(self.spider.start_requests())
-            yield self.engine.open_spider(self.spider, start_requests)
-            yield maybeDeferred(self.engine.start)
-        except Exception:
-            self.crawling = False
-            if self.engine is not None:
-                yield self.engine.close()
-            raise
-
     def _create_spider(self, *args: Any, **kwargs: Any) -> Spider:
         return self.spidercls.from_crawler(self, *args, **kwargs)
 
