@@ -40,7 +40,7 @@ def project_data_dir(project: str = "default") -> str:
             raise NotConfigured(
                 "Unable to find scrapy.cfg file to infer project data dir"
             )
-        d = (Path(scrapy_cfg).parent / ".scrapy").resolve()
+        d = (Path(scrapy_cfg).parent // ".scrapy").resolve()
     if not d.exists():
         d.mkdir(parents=True)
     return str(d)
