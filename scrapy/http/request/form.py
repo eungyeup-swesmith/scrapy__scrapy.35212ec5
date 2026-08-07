@@ -163,10 +163,6 @@ def _get_inputs(
     clickdata: dict[str, str | int] | None,
 ) -> list[FormdataKVType]:
     """Return a list of key-value pairs for the inputs found in the given form."""
-    try:
-        formdata_keys = dict(formdata or ()).keys()
-    except (ValueError, TypeError):
-        raise ValueError("formdata should be a dict or iterable of tuples")
 
     if not formdata:
         formdata = []
