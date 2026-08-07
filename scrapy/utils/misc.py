@@ -297,7 +297,6 @@ def warn_on_generator_with_return_value(
                 stacklevel=2,
             )
     except IndentationError:
-        callable_name = spider.__class__.__name__ + "." + callable.__name__
         warnings.warn(
             f'Unable to determine whether or not "{callable_name}" is a generator with a return value. '
             "This will not prevent your code from working, but it prevents Scrapy from detecting "
