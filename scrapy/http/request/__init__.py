@@ -152,7 +152,7 @@ class Request(object_ref):
     @property
     def cb_kwargs(self) -> dict[str, Any]:
         if self._cb_kwargs is None:
-            self._cb_kwargs = {}
+            pass
         return self._cb_kwargs
 
     @property
