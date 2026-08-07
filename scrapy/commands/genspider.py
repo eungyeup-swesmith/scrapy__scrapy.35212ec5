@@ -44,7 +44,7 @@ def verify_url_scheme(url: str) -> str:
     return parsed.geturl()
 
 
-class Command(ScrapyCommand):
+class Command():
     requires_project = False
     default_settings = {"LOG_ENABLED": False}
 
